@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의픽 | 매일 하나씩 골라드려요</title>
+<meta name="description" content="오늘의픽 인스타그램에서 소개한 선물·생활·건강템 구매 링크 모음">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: linear-gradient(180deg, #fff7ed 0%, #fffdf9 220px, #fafafa 100%);
+    color: #1f2937; min-height: 100vh;
+  }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 36px 18px 48px; }
+  header { text-align: center; margin-bottom: 18px; }
+  .logo {
+    width: 76px; height: 76px; margin: 0 auto 12px; border-radius: 24px;
+    background: linear-gradient(135deg, #f97316, #ec4899);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 38px; box-shadow: 0 10px 24px rgba(249,115,22,.28);
+  }
+  h1 { font-size: 26px; letter-spacing: -.02em; }
+  .sub { margin-top: 6px; color: #6b7280; font-size: 14px; line-height: 1.5; }
+  .disclosure {
+    background: #fff; border: 1px solid #fed7aa; border-radius: 14px;
+    padding: 12px 14px; font-size: 12.5px; line-height: 1.55; color: #9a3412;
+    margin-bottom: 16px; text-align: center;
+  }
+  .search {
+    width: 100%; padding: 13px 16px; border: 1px solid #e5e7eb; border-radius: 999px;
+    font-size: 15px; background: #fff; outline: none; margin-bottom: 18px;
+  }
+  .search:focus { border-color: #f97316; }
+  .hint { font-size: 13px; color: #9ca3af; text-align: center; margin-bottom: 14px; }
+  .card {
+    display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit;
+    background: #fff; border: 1px solid #f3f4f6; border-radius: 18px;
+    padding: 16px; margin-bottom: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.04);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .card:active { transform: scale(.985); }
+  .num {
+    flex: 0 0 auto; width: 44px; height: 44px; border-radius: 14px;
+    background: #fff7ed; color: #ea580c; font-weight: 800; font-size: 17px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card .body { flex: 1; min-width: 0; }
+  .card .name { font-size: 16px; font-weight: 700; line-height: 1.35; }
+  .card .meta { margin-top: 3px; font-size: 13px; color: #9ca3af; }
+  .card .arrow { color: #d1d5db; font-size: 20px; flex: 0 0 auto; }
+  .empty { text-align: center; color: #9ca3af; font-size: 14px; padding: 28px 0; display: none; }
+  footer { text-align: center; margin-top: 26px; font-size: 12.5px; color: #9ca3af; line-height: 1.7; }
+  footer a { color: #ea580c; text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🛍️</div>
+    <h1>오늘의픽</h1>
+    <p class="sub">매일 하나씩, 선물·생활·건강템을 골라드려요.<br>인스타 게시물에 적힌 번호를 눌러주세요.</p>
+  </header>
+
+  <p class="disclosure">이 페이지는 쿠팡 파트너스 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다.</p>
+
+  <input class="search" id="search" type="search" placeholder="번호나 상품명으로 찾기 (예: 3, 핫팩)" aria-label="상품 찾기">
+  <p class="hint">최신 상품이 위에 있어요</p>
+
+  <main id="list"></main>
+  <p class="empty" id="empty">찾는 상품이 없어요. 번호를 다시 확인해주세요.</p>
+
+  <footer>
+    인스타그램 <a href="https://www.instagram.com/pickyoday.kr/" target="_blank" rel="noopener">@pickyoday.kr</a><br>
+    가격은 쿠팡 페이지에서 확인해주세요.
+  </footer>
+</div>
+
+<script>
+// 상품 목록: 새 상품은 이 배열 맨 위에 추가하고, 번호(no)는 기존 최대 번호 + 1 로 고정한다.
+// 번호는 한 번 정하면 바꾸지 않는다 (과거 게시물 캡션의 번호와 맞아야 함).
+const PRODUCTS = [
+  { no: 4, name: "루미큐브 클래식 보드게임", tag: "선물 · 보드게임", date: "2026-12-23", url: "https://link.coupang.com/a/jBZJZiJyfI" },
+  { no: 3, name: "아르디움 2027 먼슬리 플래너", tag: "선물 · 새해 준비", date: "2026-12-23", url: "https://link.coupang.com/a/jBZBqUB0Xk" },
+  { no: 2, name: "겨울 핫팩 100g 30개", tag: "생활 · 겨울템", date: "2026-12-23", url: "https://link.coupang.com/a/jBZNN5SOKy" },
+  { no: 1, name: "려원담 활기담 홍삼 선물세트", tag: "건강 · 선물세트", date: "2026-12-23", url: "https://link.coupang.com/a/jBZDP2G1Yq" }
+];
+
+const list = document.getElementById("list");
+const empty = document.getElementById("empty");
+const search = document.getElementById("search");
+
+function render(keyword) {
+  const q = (keyword || "").trim().toLowerCase();
+  const items = PRODUCTS.filter(p =>
+    !q || String(p.no) === q || p.name.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q)
+  );
+  list.innerHTML = items.map(p => `
+    <a class="card" href="${p.url}" target="_blank" rel="sponsored noopener">
+      <span class="num">${p.no}</span>
+      <span class="body">
+        <span class="name">${p.name}</span>
+        <span class="meta" style="display:block">${p.tag} · ${p.date} 소개</span>
+      </span>
+      <span class="arrow">›</span>
+    </a>`).join("");
+  empty.style.display = items.length ? "none" : "block";
+}
+search.addEventListener("input", e => render(e.target.value));
+render("");
+</script>
+</body>
+</html>
