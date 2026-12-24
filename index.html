@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>오늘의픽 | 매일 하나씩 골라드려요</title>
-<meta name="description" content="오늘의픽 인스타그램에서 소개한 선물·생활·건강템 구매 링크 모음">
+<title>오늘의픽 | 알리 뷰티 픽</title>
+<meta name="description" content="오늘의픽 인스타그램에서 소개한 알리익스프레스 뷰티 상품 구매 링크 모음">
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,13 +61,13 @@
   <header>
     <div class="logo">🛍️</div>
     <h1>오늘의픽</h1>
-    <p class="sub">매일 하나씩, 선물·생활·건강템을 골라드려요.<br>인스타 게시물에 적힌 번호를 눌러주세요.</p>
+    <p class="sub">알리익스프레스 뷰티 상품만 골라드려요.<br>인스타 게시물에 적힌 번호를 눌러주세요.</p>
   </header>
 
-  <p class="disclosure">이 페이지는 쿠팡 파트너스 및 알리익스프레스 어필리에이트 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다.</p>
+  <p class="disclosure">이 페이지는 알리익스프레스 어필리에이트 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다.</p>
 
-  <input class="search" id="search" type="search" placeholder="번호나 상품명으로 찾기 (예: 3, 핫팩)" aria-label="상품 찾기">
-  <p class="hint">최신 상품이 위에 있어요</p>
+  <input class="search" id="search" type="search" placeholder="번호나 상품명으로 찾기 (예: 1, 세럼)" aria-label="상품 찾기">
+  <p class="hint">1번부터 순서대로 있어요</p>
 
   <main id="list"></main>
   <p class="empty" id="empty">찾는 상품이 없어요. 번호를 다시 확인해주세요.</p>
@@ -79,14 +79,12 @@
 </div>
 
 <script>
-// 상품 목록: 새 상품은 이 배열 맨 위에 추가하고, 번호(no)는 기존 최대 번호 + 1 로 고정한다.
-// 번호는 한 번 정하면 바꾸지 않는다 (과거 게시물 캡션의 번호와 맞아야 함).
+// 상품 목록: 2026-12-24 전면 리뉴얼. 알리익스프레스 파트너스 뷰티 상품 전용, 1번부터 다시 매김.
+// 새 상품은 배열 끝에 최대 번호+1로 추가한다.
 const PRODUCTS = [
-  { no: 12, name: "EQQUALBERRY Serum", tag: "뷰티 · 세럼 · 알리익스프레스", date: "2026-12-24", url: "https://s.click.aliexpress.com/e/_c3G1g9Vs" },
-  { no: 11, name: "Dr.Althea Serum", tag: "뷰티 · 세럼 · 알리익스프레스", date: "2026-12-24", url: "https://s.click.aliexpress.com/e/_c3tj6uWQ" },
-  { no: 10, name: "Arencia Vitamin C Serum", tag: "뷰티 · 세럼 · 알리익스프레스", date: "2026-12-24", url: "https://s.click.aliexpress.com/e/_c3cyt2YS" },
-  { no: 8, name: "메디플라워 더 시크릿 가든 핸드크림 5종세트", tag: "뷰티 · 핸드케어", date: "2026-12-24", url: "https://link.coupang.com/a/jBZd4ZCjfw" },
-  { no: 6, name: "세타필 모이스춰라이징 로션, 591ml, 1개", tag: "뷰티 · 겨울 보습", date: "2026-12-24", url: "https://link.coupang.com/a/jJAlkxNKKa" }
+  { no: 1, name: "Arencia Vitamin C Serum", tag: "뷰티 · 세럼 · 알리익스프레스", date: "2026-12-24", url: "https://s.click.aliexpress.com/e/_c3cyt2YS" },
+  { no: 2, name: "Dr.Althea Serum", tag: "뷰티 · 세럼 · 알리익스프레스", date: "2026-12-24", url: "https://s.click.aliexpress.com/e/_c3tj6uWQ" },
+  { no: 3, name: "EQQUALBERRY Serum", tag: "뷰티 · 세럼 · 알리익스프레스", date: "2026-12-24", url: "https://s.click.aliexpress.com/e/_c3G1g9Vs" }
 ];
 
 const list = document.getElementById("list");
